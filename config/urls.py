@@ -16,7 +16,7 @@ schema_view = get_schema_view(
         default_version="v1",
         description="This is a Test API",
         terms_of_service="https://www.google.com/policies/terms/",
-        contact=openapi.Contact(email="moahamdshakiba09@gmail.com"),
+        contact=openapi.Contact(email="mohamadshakiba7913@gmail.com"),
         license=openapi.License(name="MIT License"),
     ),
     public=True,

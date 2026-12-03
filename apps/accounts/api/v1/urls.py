@@ -6,7 +6,9 @@ from . import views
 app_name = "api-v1"
 
 urlpatterns = [
-    path("registration/", views.RegistrationApiView.as_view(), name="registration"),
+    path("register/request-code/", views.RegistrationApiView.as_view(), name="register-request-code"),
+    path("register/verify-code/", views.EmailVerification.as_view(), name="register-verify-code"),
+    path("register/complete/", views.CompleteRegistration.as_view(), name="register-create"),
     path("jwt/verify/", TokenVerifyView.as_view(), name="jwt-verify"),
     path(
         "change_password/",

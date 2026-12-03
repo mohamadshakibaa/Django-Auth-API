@@ -49,3 +49,22 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email
+
+
+class EmailVerification(models.Model):
+    email = models.EmailField(db_index=True)
+    code_hash = models.CharField(max_length=128)
+    expires_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+    verified_at = models.DateTimeField(null=True, blank=True)
+    registration_token_hash = models.CharField(max_length=128, blank=True,)
+    registration_token_expires_at = models.DateTimeField(
+        null=True,
+        blank=True,)
+    completed_at = models.DateTimeField(
+        null=True,
+        blank=True,)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]

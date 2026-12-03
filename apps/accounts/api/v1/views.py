@@ -22,6 +22,8 @@ from jwt.exceptions import ExpiredSignatureError
 from ...models import User
 from apps.accounts.api.v1.serializer import (
     ChangePasswordSerializer,
+    EmailVerificationSerializer,
+    CompleteRegistrationSerializer,
     LogoutSerializer,
     RegisterationSerializer,
     UserSerializer,
@@ -30,6 +32,20 @@ from apps.accounts.api.v1.serializer import (
 
 class RegistrationApiView(generics.CreateAPIView):
     serializer_class = RegisterationSerializer
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth"
+
+
+class EmailVerification(generics.CreateAPIView):
+    serializer_class = EmailVerificationSerializer
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth"
+    
+    
+class CompleteRegistration(generics.CreateAPIView):
+    serializer_class = CompleteRegistrationSerializer
     permission_classes = [AllowAny]
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "auth"
